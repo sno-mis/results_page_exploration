@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-user: #6366f1;
+  --color-actual: #10b981;
+  --color-distribution: #8b5cf6;
+  --color-highlight: #f59e0b;
+}
+
+body {
+  @apply bg-gray-900 text-gray-100 antialiased;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.visualization-card {
+  @apply bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-700;
+}
+
+.visualization-title {
+  @apply text-lg font-semibold text-gray-200 mb-4;
+}
+
+.marker-user {
+  fill: var(--color-user);
+  stroke: white;
+  stroke-width: 2;
+}
+
+.marker-actual {
+  fill: var(--color-actual);
+  stroke: white;
+  stroke-width: 2;
+}
+
+.distribution-bar {
+  fill: var(--color-distribution);
+  opacity: 0.7;
+}
+
+.distribution-bar:hover {
+  opacity: 1;
+}
+
+.density-area {
+  fill: url(#density-gradient);
+  opacity: 0.6;
+}
+
+.density-line {
+  fill: none;
+  stroke: var(--color-distribution);
+  stroke-width: 2;
+}
+
+.control-label {
+  @apply text-sm font-medium text-gray-400 mb-1 block;
+}
+
+.control-input {
+  @apply w-full bg-gray-700 rounded-lg px-3 py-2 text-gray-200
+         border border-gray-600 focus:border-indigo-500 focus:outline-none;
+}
+
+.control-slider {
+  @apply w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer;
+}
+
+.control-slider::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 bg-indigo-500 rounded-full cursor-pointer;
+}
+
+.stat-badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+}
+
+.stat-badge-user {
+  @apply bg-indigo-500/20 text-indigo-300;
+}
+
+.stat-badge-actual {
+  @apply bg-emerald-500/20 text-emerald-300;
+}
+
+.stat-badge-highlight {
+  @apply bg-amber-500/20 text-amber-300;
+}
